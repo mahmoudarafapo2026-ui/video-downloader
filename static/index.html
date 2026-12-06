@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تحميل فيديوهات</title>
+<meta name="theme-color" content="#0e1013">
+<meta name="description" content="حمّل فيديوهات وصور وصوت من إنستجرام، فيسبوك، تيك توك ويوتيوب بأعلى جودة.">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+  :root{--bg:#0e1013;--card:#171a1f;--card2:#1e2229;--line:#282d35;--txt:#eef1f5;--dim:#98a1ad;
+    --accent:#22c55e;--accent2:#16a34a;--err:#f87171;}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);min-height:100%;
+    font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif}
+  body{padding:calc(env(safe-area-inset-top) + 18px) 16px calc(env(safe-area-inset-bottom) + 28px)}
+  .wrap{max-width:520px;margin:0 auto}
+  header{text-align:center;margin-bottom:22px}
+  .logo{width:56px;height:56px;border-radius:18px;margin:0 auto 12px;display:flex;align-items:center;
+    justify-content:center;background:linear-gradient(145deg,var(--accent),#0f766e);
+    box-shadow:0 8px 24px rgba(34,197,94,.22)}
+  .logo svg{width:28px;height:28px}
+  h1{font-size:23px;margin:0 0 6px;font-weight:700}
+  .sub{color:var(--dim);font-size:13.5px;margin:0;line-height:1.6}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+  .field{display:flex;gap:8px;align-items:stretch}
+  input[type=url]{flex:1;min-width:0;background:var(--card2);border:1px solid var(--line);
+    border-radius:14px;color:var(--txt);padding:15px 14px;font-size:15px;outline:none;font-family:inherit}
+  input[type=url]:focus{border-color:#3a4450}
+  input::placeholder{color:#6b7480}
+  .icon-btn{width:52px;border-radius:14px;border:1px solid var(--line);background:var(--card2);
+    color:var(--dim);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .icon-btn:active{background:#242a32}
+  .go{margin-top:10px;width:100%;border:0;border-radius:14px;padding:16px;font-size:16.5px;
+    font-weight:700;color:#04170c;background:linear-gradient(180deg,var(--accent),var(--accent2));
+    font-family:inherit}
+  .go:active{filter:brightness(.94)}
+  .go[disabled]{opacity:.55}
+  .plats{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+  .plat{font-size:11.5px;color:var(--dim);border:1px solid var(--line);border-radius:999px;
+    padding:5px 11px;background:#14171c}
+  .res{margin-top:14px;display:none}
+  .res.on{display:block;animation:up .22s ease}
+  @keyframes up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .thumb{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:16/10}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .badge{position:absolute;inset-inline-start:8px;top:8px;background:rgba(0,0,0,.68);
+    color:#fff;font-size:11px;padding:4px 9px;border-radius:999px}
+  .dur{position:absolute;inset-inline-end:8px;bottom:8px;background:rgba(0,0,0,.72);
+    color:#fff;font-size:11px;padding:3px 8px;border-radius:8px;direction:ltr}
+  .title{font-size:14px;line-height:1.55;margin:11px 2px 13px;color:#dfe5ec;display:-webkit-box;
+    -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .modes{display:grid;gap:9px}
+  .mode{display:flex;align-items:center;gap:11px;width:100%;text-align:start;padding:14px;
+    border-radius:14px;border:1px solid var(--line);background:var(--card2);color:var(--txt);
+    font-family:inherit;font-size:14.5px}
+  .mode:active{background:#242a32}
+  .mode .ico{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;
+    justify-content:center;flex:0 0 auto;background:#0f1216}
+  .mode b{display:block;font-size:14.5px;font-weight:600}
+  .mode span{display:block;font-size:11.5px;color:var(--dim);margin-top:2px}
+  .mode.primary{border-color:rgba(34,197,94,.45);background:linear-gradient(180deg,#16281d,#141a18)}
+  .mode.primary .ico{background:rgba(34,197,94,.14)}
+  .msg{margin-top:12px;border-radius:14px;padding:13px 14px;font-size:13.5px;line-height:1.65;
+    display:none;white-space:pre-wrap}
+  .msg.on{display:block}
+  .msg.err{background:#2a1618;border:1px solid #4a2326;color:#ffc9c9}
+  .msg.ok{background:#12241a;border:1px solid #1f4732;color:#b9f6ce}
+  .hint{font-size:11.5px;color:#6b7480;text-align:center;margin-top:16px;line-height:1.7}
+  .spin{width:16px;height:16px;border:2px solid rgba(0,0,0,.25);border-top-color:#04170c;
+    border-radius:50%;display:inline-block;vertical-align:-3px;margin-inline-end:7px;
+    animation:sp .7s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .a2hs{display:none;margin-top:14px;background:#14202b;border:1px solid #1d3648;border-radius:14px;
+    padding:12px 14px;font-size:12.5px;color:#a9cbe4;line-height:1.6}
+  .a2hs.on{display:block}
+  .a2hs button{margin-top:9px;background:#1d3648;color:#d6ecff;border:0;border-radius:10px;
+    padding:9px 14px;font-family:inherit;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#04170c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M4 19h16"/>
+      </svg>
+    </div>
+    <h1>حمّل أي فيديو</h1>
+    <p class="sub">الصق اللينك وهات الفيديو أو الصوت أو الصورة بأعلى جودة</p>
+  </header>
+  <div class="card">
+    <form id="f">
+      <div class="field">
+        <input id="u" type="url" inputmode="url" autocomplete="off" autocapitalize="off"
+               spellcheck="false" placeholder="https://www.instagram.com/reel/...">
+        <button class="icon-btn" type="button" id="paste" aria-label="لصق">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="8" y="3" width="8" height="4" rx="1.4"/><path d="M16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/>
+          </svg>
+        </button>
+      </div>
+      <button class="go" id="go" type="submit">هات الملف</button>
+    </form>
+    <div class="plats">
+      <span class="plat">إنستجرام</span><span class="plat">فيسبوك</span>
+      <span class="plat">تيك توك</span><span class="plat">يوتيوب</span>
+    </div>
+    <div class="msg" id="msg"></div>
+    <div class="res" id="res">
+      <div class="thumb">
+        <img id="thumb" alt="">
+        <span class="badge" id="badge"></span>
+        <span class="dur" id="dur"></span>
+      </div>
+      <div class="title" id="ttl"></div>
+      <div class="modes">
+        <button class="mode primary" data-mode="video">
+          <span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round"><path d="m10 8 6 4-6 4V8z"/><rect x="3" y="4" width="18" height="16" rx="3"/></svg></span>
+          <span><b>فيديو</b><span>أعلى جودة موجودة</span></span>
+        </button>
+        <button class="mode" data-mode="audio">
+          <span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8fb4d9" stroke-width="2" stroke-linecap="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></span>
+          <span><b>صوت MP3</b><span>الصوت لوحده</span></span>
+        </button>
+        <button class="mode" data-mode="image">
+          <span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d8b98f" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5-5 4 4 3-2 4 3"/></svg></span>
+          <span><b>صورة</b><span>الغلاف أو البوست بأعلى دقة</span></span>
+        </button>
+      </div>
+    </div>
+    <div class="a2hs" id="a2hs">
+      خليها على الشاشة الرئيسية عشان تفتحها بضغطة.
+      <button id="install">ضيف للشاشة</button>
+    </div>
+  </div>
+  <p class="hint">بيحمّل من اللينكات العامة بس. اللينك اللي محتاج تسجيل دخول مش هيتحمّل.</p>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
